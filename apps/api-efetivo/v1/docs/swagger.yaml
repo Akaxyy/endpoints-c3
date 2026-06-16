@@ -1,0 +1,72 @@
+basePath: /
+definitions:
+  main.Employee:
+    properties:
+      function:
+        example: Analista
+        type: string
+      name:
+        example: Ana Silva
+        type: string
+    type: object
+  main.ErrorResponse:
+    properties:
+      error:
+        example: api key invalida
+        type: string
+    type: object
+  main.HealthResponse:
+    properties:
+      status:
+        example: ok
+        type: string
+    type: object
+info:
+  contact: {}
+  description: API para listar employees retornando name e function.
+  title: API Efetivo
+  version: "1.0"
+paths:
+  /employees:
+    get:
+      description: Retorna os campos name e function da tabela employees.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/main.Employee'
+            type: array
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/main.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/main.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Lista employees
+      tags:
+      - employees
+  /health:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/main.HealthResponse'
+      summary: Verifica se a API esta online
+      tags:
+      - health
+securityDefinitions:
+  ApiKeyAuth:
+    in: header
+    name: X-API-Key
+    type: apiKey
+swagger: "2.0"

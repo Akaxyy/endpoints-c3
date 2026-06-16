@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: api-efetivo-v1
+    runtime: go
+    rootDir: apps/api-efetivo/v1
+    buildCommand: go build -o app .
+    startCommand: ./app
+    healthCheckPath: /health
+    envVars:
+      - key: GO_VERSION
+        value: 1.26.3
+      - key: DATABASE_URL
+        sync: false
+      - key: API_KEY
+        sync: false
